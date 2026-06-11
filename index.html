@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amarajyothi Public School - Student Council Elections</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="logo.webp" alt="Amarajyothi Public School Logo" class="logo">
+        <h1>Amarajyothi Public School</h1>
+        <div class="tagline">"Learning Beyond Boundaries"</div>
+    </header>
+
+    <main>
+        <section id="screen-portal" class="screen active">
+            <div class="portal-card">
+                <h2>Welcome to the Election Portal</h2>
+                <p class="portal-sub">Please select your destination to continue.</p>
+                <div class="portal-grid">
+                    <div class="portal-option student-gate" onclick="switchScreen('screen-house')">
+                        <h3>🗳️ Student Voting</h3>
+                        <p>Access the ballot to cast your votes.</p>
+                    </div>
+                    <div class="portal-option faculty-gate" onclick="accessTeacherDashboard()">
+                        <h3>🔒 Faculty Portal</h3>
+                        <p>View administrative results dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-house" class="screen">
+            <h2 class="prompt-text">Select Your House to Begin</h2>
+            <div class="house-grid">
+                <div class="house-card agni" onclick="selectHouse('Agni', '#e53e3e')">
+                    <h3 style="color: #e53e3e;">Agni</h3>
+                    <p class="house-sub">Red House</p>
+                </div>
+                <div class="house-card pruthvi" onclick="selectHouse('Pruthvi', '#38a169')">
+                    <h3 style="color: #38a169;">Pruthvi</h3>
+                    <p class="house-sub">Green House</p>
+                </div>
+                <div class="house-card shourya" onclick="selectHouse('Shourya', '#3182ce')">
+                    <h3 style="color: #3182ce;">Shourya</h3>
+                    <p class="house-sub">Blue House</p>
+                </div>
+                <div class="house-card prahar" onclick="selectHouse('Prahar', '#ecc94b')">
+                    <h3 style="color: #d69e2e;">Prahar</h3>
+                    <p class="house-sub">Yellow House</p>
+                </div>
+            </div>
+            <div class="btn-container" style="margin-top: 3rem;">
+                <button onclick="goToPortal()" style="background: #4a5568;">Back to Home</button>
+            </div>
+        </section>
+
+        <section id="screen-voting" class="screen">
+            <div id="ballot-container"></div>
+            
+            <div class="btn-container">
+                <button id="btn-prev" onclick="navigatePost(-1)" disabled>Previous</button>
+                <button id="btn-next" onclick="navigatePost(1)">Next Post</button>
+            </div>
+        </section>
+
+        <section id="screen-success" class="screen">
+            <div class="success-card">
+                <div class="success-icon">✓</div>
+                <h2>Vote Cast Successfully!</h2>
+                <p class="success-sub">Thank you for participating in shaping the leadership of Amarajyothi Public School.</p>
+                <button onclick="goToPortal()">Return to Main Portal</button>
+            </div>
+        </section>
+
+        <section id="screen-results" class="screen">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Election Tally Dashboard</h2>
+                    <p style="color: var(--gold-solid); font-family:'Georgia', serif; font-style:italic;">Confidential Administrative Access Only</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button onclick="clearVotes()" style="background: #e53e3e; border-color: #e53e3e; margin-right: 1rem;">Reset Votes Data</button>
+                    <button onclick="goToPortal()" style="background: #4a5568;">Exit Dashboard</button>
+                </div>
+            </div>
+            <div id="results-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <span class="teacher-link" onclick="goToPortal()">🏠 Portal Main Screen</span>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
